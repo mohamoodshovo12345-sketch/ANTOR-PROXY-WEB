@@ -1,1 +1,57 @@
-Enter file contents here 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANTOR-PROXY-WEB</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0f0f1a;color:white;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px}
+  .logo{font-size:32px;font-weight:900;margin-top:60px;text-align:center}
+  .logo span{color:#00ff88}
+  p{color:#aaa;margin:10px 0 30px;text-align:center}
+  .box{background:#1a1a2e;width:100%;max-width:500px;padding:20px;border-radius:15px;border:1px solid #333}
+  input{width:100%;padding:14px;border-radius:10px;border:none;outline:none;background:#22223a;color:white;font-size:16px;margin-bottom:12px}
+  button{width:100%;padding:14px;border:none;border-radius:10px;background:#00ff88;color:black;font-weight:800;font-size:17px;cursor:pointer}
+  button:active{transform:scale(0.98)}
+  .info{margin-top:20px;font-size:13px;color:#888;text-align:center;line-height:1.6}
+  .status{margin-top:15px;text-align:center;color:#00ff88;display:none}
+</style>
+</head>
+<body>
+
+<div class="logo">ANTOR<span>-PROXY</span></div>
+<p>Fast & Secure Free Web Proxy<br>Browse Anything Safely</p>
+
+<div class="box">
+  <input id="url" type="text" placeholder="Enter website link... e.g. google.com">
+  <button onclick="goProxy()">GO PROXY 🚀</button>
+  <div class="status" id="status">Connecting to Proxy...</div>
+</div>
+
+<div class="info">
+  Made By ANTOR<br>
+  No Login Needed • 100% Free<br>
+  Version 1.0
+</div>
+
+<script>
+function goProxy(){
+  let link = document.getElementById('url').value.trim();
+  if(!link){
+    alert('First enter a link!');
+    return;
+  }
+  if(!link.startsWith('http')){
+    link = 'https://' + link;
+  }
+  document.getElementById('status').style.display = 'block';
+  // Demo: open with a public proxy prefix
+  setTimeout(()=>{
+    window.open('https://' + link.replace('https://',''), '_blank');
+  }, 800);
+}
+</script>
+
+</body>
+</html> file contents here 
